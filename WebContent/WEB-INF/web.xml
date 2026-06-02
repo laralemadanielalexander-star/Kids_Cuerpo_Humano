@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+  <display-name>Kids_Cuerpo_Humano</display-name>
+
+  <welcome-file-list>
+    <welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+
+  <!-- ══════════════════════════════════════
+       SERVLETS — registrados explícitamente
+       ══════════════════════════════════════ -->
+
+  <servlet>
+    <servlet-name>Login</servlet-name>
+    <servlet-class>controlador.Login</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Login</servlet-name>
+    <url-pattern>/login</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>Registro</servlet-name>
+    <servlet-class>controlador.Registro</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Registro</servlet-name>
+    <url-pattern>/registro</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>Logout</servlet-name>
+    <servlet-class>controlador.Logout</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Logout</servlet-name>
+    <url-pattern>/logout</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>Admin</servlet-name>
+    <servlet-class>controlador.Admin</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Admin</servlet-name>
+    <url-pattern>/admin</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>Quiz</servlet-name>
+    <servlet-class>controlador.Quiz</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Quiz</servlet-name>
+    <url-pattern>/quiz</url-pattern>
+  </servlet-mapping>
+
+  <!-- ══════════════════════════════════════
+       SESIÓN — 30 minutos
+       ══════════════════════════════════════ -->
+  <session-config>
+    <session-timeout>30</session-timeout>
+    <cookie-config>
+      <http-only>true</http-only>
+    </cookie-config>
+  </session-config>
+
+  <!-- ══════════════════════════════════════
+       PÁGINAS DE ERROR
+       ══════════════════════════════════════ -->
+  <error-page>
+    <error-code>404</error-code>
+    <location>/vistas/error404.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/vistas/error500.jsp</location>
+  </error-page>
+
+</web-app>
